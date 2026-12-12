@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="dashboard.html">← Dashboard</a>
+    <a href="academy.html">Academy</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">STAY UPDATED</p>
+      <h1>Announcements</h1>
+      <p>Important updates from VENOM SOCIETY.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Latest updates</h2>
+
+      <article class="lesson-card">
+        <h3>Welcome to VENOM SOCIETY</h3>
+        <p>
+          Welcome to the learning community. Keep learning,
+          practise responsibly and respect the community rules.
+        </p>
+      </article>
+
+      <p class="status-note">
+        Live admin announcements will be enabled after the
+        announcements database feature is configured.
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    window.VenomApp.requireLogin();
+  </script>
+</body>
+</html>
