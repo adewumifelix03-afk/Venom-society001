@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050807">
+  <title>Academy | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">VENOM <span>SOCIETY</span></a>
+
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="academy.html">Academy</a>
+      <a href="#" id="logoutButton" class="nav-button">Logout</a>
+    </nav>
+  </header>
+
+  <main class="section">
+
+    <div class="section-heading">
+      <span class="eyebrow">VENOM LEARNING CENTRE</span>
+      <h2>THE <span>ACADEMY</span></h2>
+      <p>Explore cybersecurity lessons and develop your knowledge responsibly.</p>
+    </div>
+
+    <div class="feature-card" style="margin-bottom:30px;">
+      <span class="feature-number">YOUR VC BALANCE</span>
+      <h2><span id="academyBalance">--</span> VC</h2>
+      <p>Your available credits for accessing lessons.</p>
+    </div>
+
+    <div class="section-heading">
+      <h2>AVAILABLE <span>LESSONS</span></h2>
+      <p>Select a lesson to view its details and access requirements.</p>
+    </div>
+
+    <div id="lessonGrid" class="feature-grid">
+      <article class="feature-card">
+        <p>Loading academy lessons...</p>
+      </article>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>VENOM SOCIETY · Learn ethically. Build responsibly.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="academy.js"></script>
+
+</body>
+</html>
