@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Management | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="admin.html">← Admin Centre</a>
+    <a href="dashboard.html">Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">ACADEMY ADMINISTRATION</p>
+      <h1>Lesson Management</h1>
+      <p>Create and manage your Academy lessons.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Create a lesson</h2>
+
+      <form id="lessonForm">
+        <label for="lessonTitle">Lesson title</label>
+        <input id="lessonTitle" type="text" required>
+
+        <label for="lessonDescription">Description</label>
+        <textarea id="lessonDescription" rows="3"></textarea>
+
+        <label for="lessonCategory">Category</label>
+        <input id="lessonCategory" type="text" required>
+
+        <label for="lessonPrice">Price (VC)</label>
+        <input id="lessonPrice" type="number" min="0" value="10" required>
+
+        <label for="lessonDuration">Access duration (hours)</label>
+        <input id="lessonDuration" type="number" min="1" value="5" required>
+
+        <label>
+          <input id="lessonPublished" type="checkbox">
+          Publish lesson
+        </label>
+
+        <button type="submit">Create lesson</button>
+      </form>
+
+      <p id="lessonMessage" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Existing lessons</h2>
+      <div id="adminLessonList">Loading lessons...</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="admin-lessons.js"></script>
+</body>
+</html>
