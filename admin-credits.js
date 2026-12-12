@@ -28,9 +28,11 @@
     // The RPC argument names must match your existing
     // admin_grant_credits function in Supabase.
     const { error } = await app.client.rpc("admin_grant_credits", {
-      target_user: targetUser,
-      amount: amount,
-      reason: reason
+      
+  p_user_id: targetUser,
+  p_amount: amount,
+  p_reason: reason
+    
     });
 
     if (error) {
