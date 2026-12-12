@@ -1,0 +1,160 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  background:
+    radial-gradient(circle at top right, rgba(0, 230, 118, 0.12), transparent 35%),
+    #050807;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-brand h1 {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.auth-brand h1 span {
+  color: #00e676;
+}
+
+.auth-brand p {
+  color: #91a69a;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.auth-card {
+  background: #0b1210;
+  border: 1px solid rgba(0, 230, 118, 0.2);
+  border-radius: 12px;
+  padding: 35px 30px;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.4);
+}
+
+.auth-card h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: #91a69a;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #d6e8dc;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+  color: #f1fff7;
+  background: #050807;
+  border: 1px solid rgba(0, 230, 118, 0.2);
+  border-radius: 6px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #00e676;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.08);
+}
+
+.auth-button {
+  width: 100%;
+  padding: 14px;
+  background: #00e676;
+  color: #001b0d;
+  border: none;
+  border-radius: 6px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-button:hover {
+  background: #72ffb1;
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-message {
+  display: none;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.auth-message.success {
+  display: block;
+  color: #72ffb1;
+  background: rgba(0, 230, 118, 0.1);
+}
+
+.auth-message.error {
+  display: block;
+  color: #ff8585;
+  background: rgba(255, 60, 60, 0.1);
+}
+
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #91a69a;
+}
+
+.auth-switch a {
+  color: #00e676;
+  font-weight: 700;
+}
+
+.auth-back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #91a69a;
+  font-size: 12px;
+}
+
+.auth-back:hover {
+  color: #00e676;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+}
