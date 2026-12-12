@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050807">
+  <title>Dashboard | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">VENOM <span>SOCIETY</span></a>
+
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="academy.html">Academy</a>
+      <a href="admin.html" id="adminLink" hidden>Admin</a>
+      <a href="#" id="logoutButton" class="nav-button">Logout</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="section-heading">
+      <span class="eyebrow">MEMBER CONTROL PANEL</span>
+      <h2>WELCOME, <span id="memberName">MEMBER</span></h2>
+      <p>Your VENOM SOCIETY learning account.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <span class="feature-number">YOUR BALANCE</span>
+        <h3><span id="creditBalance">--</span> VC</h3>
+        <p>Your available learning credits.</p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-number">ACCOUNT STATUS</span>
+        <h3 id="accountStatus">Loading...</h3>
+        <p>Your current membership status.</p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-number">MEMBER ID</span>
+        <h3 id="memberId">Loading...</h3>
+        <p>Your account identification.</p>
+      </article>
+
+    </div>
+
+    <div style="margin-top:45px;">
+      <h2>QUICK ACCESS</h2>
+      <div class="hero-actions">
+        <a href="academy.html" class="btn btn-primary">Open Academy</a>
+        <a href="admin.html" id="adminDashboardButton" class="btn btn-outline" hidden>Admin Panel</a>
+      </div>
+    </div>
+
+    <div style="margin-top:50px;">
+      <h2>RECENT VC TRANSACTIONS</h2>
+      <div id="transactionList" class="feature-grid" style="margin-top:20px;">
+        <article class="feature-card">
+          <p>Loading transactions...</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>VENOM SOCIETY · Learn ethically. Build responsibly.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>
