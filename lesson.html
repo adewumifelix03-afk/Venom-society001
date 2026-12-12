@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050807">
+  <title>Lesson | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">VENOM <span>SOCIETY</span></a>
+
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="academy.html">Academy</a>
+      <a href="#" id="logoutButton" class="nav-button">Logout</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <a href="academy.html" class="btn btn-outline">← Back to Academy</a>
+
+    <section class="feature-card" style="margin-top:30px;">
+      <span class="eyebrow" id="lessonCategory">VENOM ACADEMY</span>
+
+      <h1 id="lessonTitle">Loading lesson...</h1>
+
+      <p id="lessonDescription" style="margin-top:15px;color:#91a69a;">
+        Please wait while lesson information loads.
+      </p>
+
+      <div style="margin-top:25px;">
+        <h3>Lesson Price</h3>
+        <p style="color:#00e676;font-size:22px;">
+          <span id="lessonPrice">--</span> VC
+        </p>
+      </div>
+
+      <div style="margin-top:20px;">
+        <h3>Access Duration</h3>
+        <p><span id="lessonDuration">--</span> hours</p>
+      </div>
+
+      <div style="margin-top:25px;">
+        <h3>Your VC Balance</h3>
+        <p><span id="lessonBalance">--</span> VC</p>
+      </div>
+
+      <div style="margin-top:25px;">
+        <button id="purchaseButton" class="btn btn-primary">
+          Purchase Lesson
+        </button>
+      </div>
+
+      <div id="lessonMessage" class="auth-message"></div>
+
+      <div id="lessonTimerBox" hidden style="margin-top:30px;">
+        <h3>YOUR ACCESS TIME</h3>
+        <p id="lessonTimer" style="font-size:28px;color:#00e676;">
+          --:--:--
+        </p>
+        <p id="lessonExpiry"></p>
+      </div>
+    </section>
+
+    <section id="lessonContentSection" hidden style="margin-top:40px;">
+      <h2>LESSON <span style="color:#00e676;">CONTENT</span></h2>
+
+      <article class="feature-card" style="margin-top:20px;">
+        <div id="lessonContent"></div>
+        <div id="lessonVideo" style="margin-top:25px;"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>VENOM SOCIETY · Learn ethically. Build responsibly.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="lesson.js"></script>
+
+</body>
+</html>
