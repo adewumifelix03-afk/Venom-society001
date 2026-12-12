@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="dashboard.html">← Dashboard</a>
+    <a href="academy.html">Academy</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">VENOM SOCIETY NETWORK</p>
+      <h1>Community</h1>
+      <p>Connect, learn and grow with other members.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Welcome to the community</h2>
+
+      <p>
+        This is the community area for VENOM SOCIETY members.
+        Community discussions will become available when the
+        community database features are configured.
+      </p>
+
+      <p>
+        Learn responsibly, respect other members and use your
+        cybersecurity knowledge ethically.
+      </p>
+
+      <p class="status-note">
+        Community discussions are not active yet.
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    window.VenomApp.requireLogin();
+  </script>
+</body>
+</html>
