@@ -252,34 +252,64 @@
     await loadContent();
   }
 
-  async function purchaseLesson() {
-    if (busy || !lesson) return;
+  
+async function purchaseLesson() {
+  if (busy || !lesson) return;
 
-    busy = true;
+  busy = true;
 
-    if (buyButton) {
-      buyButton.disabled = true;
-      buyButton.textContent = "Processing...";
-    }
+  if (buyButton) {
+    buyButton.disabled = true;
+    buyButton.textContent = "Processing...";
+  }
 
-    message("Processing your purchase...");
+  message("Processing your purchase...");
 
-    const { error } = await client.rpc(
+  try {
+    const { data, error } = await client.rpc(
       "purchase_lesson",
       { p_lesson_id: lessonId }
     );
 
-    if (error) {
-      message("Purchase failed: " + error.message);
+    if (error) throw error;
 
-      if (buyButton) {
-        buyButton.disabled = false;
-        buyButton.textContent = "Try Again";
-      }
+    const purchase = Array.isArray(data) ? data[0] : data;
 
-      busy = false;
-      return;
+    if (!purchase || !purchase.expires_at) {
+      throw new Error("Purchase completed, but access details were not returned.");
     }
+
+    // Start the access timer immediately.
+    startCountdown(purchase.expires_at);
+
+    // Display the updated VC balance.
+    if (typeof loadBalance === "function") {
+      await loadBalance();
+    }
+
+    // Unlock and load the lesson content.
+    await loadContent();
+
+    if (buyButton) {
+      buyButton.disabled = true;
+      buyButton.textContent = "Lesson Purchased";
+    }
+
+    message("Purchase successful! Your lesson is now unlocked.");
+
+  } catch (error) {
+    console.error("Lesson purchase error:", error);
+    message("Purchase status: " + error.message);
+    
+    if (buyButton) {
+      buyButton.disabled = false;
+      buyButton.textContent = "Try Again";
+    }
+  } finally {
+    busy = false;
+  }
+}
+  
 
     await loadBalance();
     await checkAccess();
