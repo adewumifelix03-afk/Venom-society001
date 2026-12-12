@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage VC | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="admin.html">← Admin Centre</a>
+    <a href="dashboard.html">Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>VC Credit Management</h1>
+      <p>Grant credits to registered members.</p>
+    </section>
+
+    <section class="panel">
+      <form id="creditForm">
+        <label for="targetUser">Member UUID</label>
+        <input
+          id="targetUser"
+          type="text"
+          placeholder="Paste the member's UUID"
+          required
+        >
+
+        <label for="creditAmount">Amount of VC</label>
+        <input
+          id="creditAmount"
+          type="number"
+          min="1"
+          step="1"
+          required
+        >
+
+        <label for="creditReason">Reason</label>
+        <input
+          id="creditReason"
+          type="text"
+          placeholder="e.g. Admin bonus"
+          required
+        >
+
+        <button type="submit">Grant VC</button>
+      </form>
+
+      <p id="creditMessage" role="status"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="admin-credits.js"></script>
+</body>
+</html>
