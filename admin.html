@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050807">
+  <title>Admin Control Centre | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">VENOM <span>SOCIETY</span></a>
+
+    <nav>
+      <a href="dashboard.html">Member Dashboard</a>
+      <a href="#" id="logoutButton" class="nav-button">Logout</a>
+    </nav>
+  </header>
+
+  <main class="section">
+
+    <div class="section-heading">
+      <span class="eyebrow">RESTRICTED ADMINISTRATOR AREA</span>
+      <h2>VENOM <span>CONTROL CENTRE</span></h2>
+      <p>Manage the learning platform and member services.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <a href="admin-users.html" class="feature-card">
+        <span class="feature-number">01 / MEMBERS</span>
+        <h3>Member Management</h3>
+        <p>View member profiles, usernames, roles and VC balances.</p>
+      </a>
+
+      <a href="admin-lessons.html" class="feature-card">
+        <span class="feature-number">02 / ACADEMY</span>
+        <h3>Lesson Management</h3>
+        <p>Create, edit, publish and manage learning materials.</p>
+      </a>
+
+      <a href="admin-credits.html" class="feature-card">
+        <span class="feature-number">03 / VC SYSTEM</span>
+        <h3>Credit Management</h3>
+        <p>Grant VC credits and review credit balances.</p>
+      </a>
+
+      <a href="admin-promos.html" class="feature-card">
+        <span class="feature-number">04 / PROMOTIONS</span>
+        <h3>Promo Codes</h3>
+        <p>Create and manage promotional credit codes.</p>
+      </a>
+
+      <a href="admin-activity.html" class="feature-card">
+        <span class="feature-number">05 / MONITORING</span>
+        <h3>Activity Records</h3>
+        <p>Review recorded credit transactions and lesson access.</p>
+      </a>
+
+      <a href="announcements.html" class="feature-card">
+        <span class="feature-number">06 / COMMUNITY</span>
+        <h3>Announcements</h3>
+        <p>Open the community announcements section.</p>
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>VENOM SOCIETY · Administrator Control Centre</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
