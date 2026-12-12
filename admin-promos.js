@@ -13,7 +13,7 @@
 
     const { data, error } = await client
       .from("promo_codes")
-      .select("code, bonus_vc, usage_limit, usage_count, active")
+      .select("code, bonus_vc, usage_limit, usage_count, is_active")
       .order("code");
 
     if (error) {
@@ -41,18 +41,18 @@
         `${promo.usage_count}/${promo.usage_limit} uses`;
 
       const status = document.createElement("p");
-      status.textContent = promo.active ? "Active" : "Inactive";
+      status.textContent = promo.is_active ? "Active" : "Inactive";
 
       const toggle = document.createElement("button");
       toggle.type = "button";
-      toggle.textContent = promo.active ? "Deactivate" : "Activate";
+      toggle.textContent = promo.is_active ? "Deactivate" : "Activate";
 
       toggle.addEventListener("click", async () => {
         toggle.disabled = true;
 
         const { error: updateError } = await client
           .from("promo_codes")
-          .update({ active: !promo.active })
+          .update({ active: !promo.is_active })
           .eq("code", promo.code);
 
         if (updateError) {
@@ -105,7 +105,7 @@
         bonus_vc: bonus,
         usage_limit: limit,
         usage_count: 0,
-        active: true
+        is_active: true
       });
 
     if (error) {
