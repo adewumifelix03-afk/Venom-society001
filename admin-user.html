@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="admin.html">← Admin Centre</a>
+    <a href="dashboard.html">Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Member Management</h1>
+      <p>View registered members and their account information.</p>
+    </section>
+
+    <section class="panel">
+      <input
+        type="search"
+        id="userSearch"
+        placeholder="Search by name or username..."
+      >
+
+      <p id="userMessage" role="status"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Username</th>
+              <th>VC Balance</th>
+              <th>Role</th>
+              <th>Joined</th>
+              <th>Member ID</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable">
+            <tr>
+              <td colspan="6">Loading members...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="admin-users.js"></script>
+</body>
+</html>
