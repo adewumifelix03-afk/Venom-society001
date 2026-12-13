@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050807">
+  <title>University Management | VENOM SOCIETY</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .uni-wrap{max-width:1100px;margin:auto;padding:30px 18px}
+    .uni-hero{padding:28px;border:1px solid #244333;border-radius:18px;background:#0b1711;margin-bottom:25px}
+    .uni-hero h1{font-size:clamp(25px,5vw,40px);margin:8px 0}
+    .uni-hero span{color:#55dc91}
+    .uni-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .uni-card{background:#0c1510;border:1px solid #263a2e;border-radius:15px;padding:20px}
+    .uni-card h3{margin-top:0}
+    .uni-card p{color:#a8b9ad;line-height:1.6}
+    .uni-card a,.uni-action{display:inline-block;background:#1c8d50;color:white;padding:11px 16px;border-radius:9px;text-decoration:none;border:0;cursor:pointer}
+    .uni-status{color:#55dc91;font-size:13px;letter-spacing:2px}
+    .uni-note{color:#9cac9f;font-size:14px;margin-top:20px}
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="brand">VENOM <span>SOCIETY</span></a>
+  <nav>
+    <a href="admin.html">Main Admin</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#" id="logoutButton" class="nav-button">Logout</a>
+  </nav>
+</header>
+
+<main class="uni-wrap">
+  <section class="uni-hero">
+    <div class="uni-status">UNIVERSITY ADMINISTRATION</div>
+    <h1>VENOM <span>SOCIETY UNIVERSITY</span></h1>
+    <p>Manage departments, courses, lessons, student enrolments and academic records.</p>
+  </section>
+
+  <section class="uni-grid">
+    <article class="uni-card">
+      <h3>🏛️ Departments</h3>
+      <p>Create and manage university departments and schools.</p>
+      <a href="#departments">Manage departments</a>
+    </article>
+
+    <article class="uni-card">
+      <h3>📚 Courses</h3>
+      <p>Create courses, assign departments and set enrolment prices in VC.</p>
+      <a href="#courses">Manage courses</a>
+    </article>
+
+    <article class="uni-card">
+      <h3>🎓 Lessons & Materials</h3>
+      <p>Add course lessons, learning materials and video links.</p>
+      <a href="#lessons">Manage lessons</a>
+    </article>
+
+    <article class="uni-card">
+      <h3>👨‍🎓 Students</h3>
+      <p>Review university enrolments and student course access.</p>
+      <a href="#students">Student records</a>
+    </article>
+
+    <article class="uni-card">
+      <h3>📜 Certificates</h3>
+      <p>Review issued certificates and certificate verification records.</p>
+      <a href="#certificates">Certificate centre</a>
+    </article>
+
+    <article class="uni-card">
+      <h3>📊 University Overview</h3>
+      <p>View university activity and academic statistics.</p>
+      <a href="#overview">View overview</a>
+    </article>
+  </section>
+
+  <p class="uni-note">
+    University management is an additional system. Your existing members,
+    VC wallet, promo codes and original Academy remain separate.
+  </p>
+</main>
+
+<footer class="footer">
+  <p>VENOM SOCIETY UNIVERSITY · ADMINISTRATION</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+(async function(){
+  const app = window.VenomApp;
+  const user = await app.requireAdmin();
+  if (!user) return;
+
+  const logout = document.getElementById("logoutButton");
+  if (logout) {
+    logout.addEventListener("click", async function(event){
+      event.preventDefault();
+      await app.logout();
+    });
+  }
+})();
+</script>
+</body>
+</html>
