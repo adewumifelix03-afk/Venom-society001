@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050807">
+  <title>My Course | VENOM SOCIETY UNIVERSITY</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    body {
+      background: #050807;
+      color: #f3f5f3;
+    }
+
+    .university-container {
+      width: min(900px, 92%);
+      margin: 35px auto;
+    }
+
+    .course-panel {
+      background: #101813;
+      border: 1px solid #244331;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      color: #55dc91;
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .lesson {
+      background: #101813;
+      border: 1px solid #263b2d;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .lesson-content {
+      white-space: pre-wrap;
+      line-height: 1.7;
+      color: #c9d5cc;
+      margin-top: 12px;
+    }
+
+    .video-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #55dc91;
+    }
+
+    .status-message {
+      padding: 15px;
+      background: #17251b;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .back-link {
+      color: #55dc91;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="university-container">
+
+    <a href="university.html" class="back-link">
+      ← Back to University
+    </a>
+
+    <h1>My Learning Area</h1>
+    <p>VENOM SOCIETY UNIVERSITY</p>
+
+    <section class="course-panel">
+      <h2 id="courseTitle">Loading course...</h2>
+      <p id="courseDescription"></p>
+
+      <h3>Time remaining</h3>
+      <div class="countdown" id="countdown">Checking access...</div>
+
+      <div id="statusMessage" class="status-message">
+        Checking your enrolment...
+      </div>
+    </section>
+
+    <section>
+      <h2>Course Lessons</h2>
+      <div id="lessonsContainer">
+        Loading lessons...
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    const db = window.VenomApp.client;
+
+    const courseId = new URLSearchParams(
+      window.location.search
+    ).get("course_id");
+
+    const countdown = document.getElementById("countdown");
+    const statusMessage = document.getElementById("statusMessage");
+    const lessonsContainer = document.getElementById("lessonsContainer");
+
+    let expiryTime = null;
+    let timer = null;
+
+    function showMessage(message) {
+      statusMessage.textContent = message;
+    }
+
+    function showBlocked(message) {
+      countdown.textContent = "ACCESS ENDED";
+      showMessage(message);
+      lessonsContainer.textContent =
+        "Your course materials are no longer available.";
+    }
+
+    function formatTime(milliseconds) {
+      const totalSeconds = Math.max(
+        0,
+        Math.floor(milliseconds / 1000)
+      );
+
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      return (
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0")
+      );
+    }
+
+    async function finishExpiredCourse() {
+      clearInterval(timer);
+
+      countdown.textContent = "ACCESS ENDED";
+      showMessage("Your course access has expired. Updating your academic record...");
+
+      const { error } = await db.rpc(
+        "university_finalize_my_expired_enrollment"
+      );
+
+      if (error) {
+        showMessage(
+          "Your access has expired. Please refresh the page shortly."
+        );
+        return;
+      }
+
+      showBlocked(
+        "Your 48-hour course period has ended. Check your academic records for your certificate."
+      );
+    }
+
+    function startCountdown() {
+      function update() {
+        const remaining = new Date(expiryTime).getTime() - Date.now();
+
+        if (remaining <= 0) {
+          finishExpiredCourse();
+          return;
+        }
+
+        countdown.textContent = formatTime(remaining);
+      }
+
+      update();
+      timer = setInterval(update, 1000);
+    }
+
+    function addLesson(lesson, number) {
+      const card = document.createElement("article");
+      card.className = "lesson";
+
+      const heading = document.createElement("h3");
+      heading.textContent = number + ". " + lesson.title;
+
+      const content = document.createElement("div");
+      content.className = "lesson-content";
+      content.textContent = lesson.content || "No lesson text provided.";
+
+      card.appendChild(heading);
+      card.appendChild(content);
+
+      if (lesson.video_url) {
+        const link = document.createElement("a");
+        link.className = "video-link";
+        link.href = lesson.video_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Watch course video ↗";
+        card.appendChild(link);
+      }
+
+      lessonsContainer.appendChild(card);
+    }
+
+    async function loadCourse() {
+      if (!courseId) {
+        showBlocked("No course was selected. Return to the University page.");
+        return;
+      }
+
+      const { data: userData, error: userError } =
+        await db.auth.getUser();
+
+      if (userError || !userData.user) {
+        showBlocked("Please sign in to access your course.");
+        return;
+      }
+
+      // Finalize this student's expired enrolment if necessary.
+      await db.rpc("university_finalize_my_expired_enrollment");
+
+      const { data: enrollment, error: enrollmentError } =
+        await db
+          .from("university_enrollments")
+          .select("expires_at")
+          .eq("user_id", userData.user.id)
+          .eq("course_id", courseId)
+          .gt("expires_at", new Date().toISOString())
+          .maybeSingle();
+
+      if (enrollmentError || !enrollment) {
+        showBlocked(
+          "You do not have an active enrolment for this course. Please return to the University page."
+        );
+        return;
+      }
+
+      expiryTime = enrollment.expires_at;
+
+      const { data: course, error: courseError } =
+        await db
+          .from("university_courses")
+          .select("title, description")
+          .eq("id", courseId)
+          .maybeSingle();
+
+      if (courseError || !course) {
+        showBlocked("Course information could not be loaded.");
+        return;
+      }
+
+      document.getElementById("courseTitle").textContent =
+        course.title;
+
+      document.getElementById("courseDescription").textContent =
+        course.description || "";
+
+      showMessage("Your enrolment is active. Enjoy your lessons!");
+
+      const { data: lessons, error: lessonError } =
+        await db
+          .from("university_course_lessons")
+          .select("title, content, video_url")
+          .eq("course_id", courseId);
+
+      if (lessonError) {
+        lessonsContainer.textContent =
+          "Unable to load lessons. Please refresh and try again.";
+        return;
+      }
+
+      lessonsContainer.replaceChildren();
+
+      if (!lessons || lessons.length === 0) {
+        lessonsContainer.textContent =
+          "No lessons have been added to this course yet.";
+      } else {
+        lessons.forEach((lesson, index) => {
+          addLesson(lesson, index + 1);
+        });
+      }
+
+      startCountdown();
+    }
+
+    loadCourse().catch(error => {
+      console.error(error);
+      showBlocked("Something went wrong while loading your course.");
+    });
+  </script>
+</body>
+</html>
